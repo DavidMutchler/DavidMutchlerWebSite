@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Mutchler – Professor of CS &amp; SE</title>
+  <style>
+    :root {
+      --navy:   #1a2744;
+      --rose:   #8b1a2b;
+      --gold:   #c9972b;
+      --light:  #f7f4ef;
+      --white:  #ffffff;
+      --gray:   #5a5a5a;
+      --border: #ddd;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--light);
+      color: #222;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 0.75rem 2rem;
+    }
+    nav a {
+      color: #cdd6f4;
+      text-decoration: none;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #2d3f70 100%);
+      color: var(--white);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      border: 4px solid rgba(255,255,255,0.2);
+      position: relative;
+      z-index: 1;
+    }
+    header h1 {
+      font-size: 2.6rem;
+      font-weight: normal;
+      letter-spacing: 0.02em;
+      position: relative;
+      z-index: 1;
+    }
+    header .subtitle {
+      margin-top: 0.5rem;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+    header .institution {
+      margin-top: 0.4rem;
+      font-size: 1.05rem;
+      color: #b8c5e8;
+      position: relative;
+      z-index: 1;
+    }
+    .badges {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #e8edf8;
+      padding: 0.3rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    a.badge:hover {
+      background: rgba(201,151,43,0.35);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    /* ── SECTIONS ── */
+    main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    section { margin-top: 3.5rem; }
+    section h2 {
+      font-size: 1.5rem;
+      color: var(--navy);
+      border-bottom: 3px solid var(--gold);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.4rem;
+      font-weight: normal;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 640px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--rose);
+      border-radius: 6px;
+      padding: 1.2rem 1.4rem;
+    }
+    .about-card h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gray);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      margin-bottom: 0.5rem;
+    }
+    .about-card p { font-size: 0.97rem; }
+
+    /* ── EXPERTISE ── */
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .expertise-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem 1rem;
+      text-align: center;
+      transition: box-shadow 0.2s, transform 0.2s;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+    .expertise-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); transform: translateY(-2px); }
+    .expertise-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .expertise-item h3 {
+      font-size: 0.95rem;
+      color: var(--navy);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-weight: 600;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline { list-style: none; position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0.55rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline li {
+      position: relative;
+      margin-bottom: 1.4rem;
+      padding-left: 1rem;
+    }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -1.5rem;
+      top: 0.45rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .timeline .year {
+      font-size: 0.8rem;
+      color: var(--gray);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      letter-spacing: 0.04em;
+    }
+    .timeline .event { font-size: 0.97rem; }
+    .timeline .detail { font-size: 0.88rem; color: var(--gray); }
+
+    /* ── STATS ── */
+    .stats-row {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .stat-card {
+      flex: 1;
+      min-width: 140px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 1.4rem 1rem;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      transition: background 0.2s, transform 0.2s;
+    }
+    a.stat-card:hover { background: #253660; transform: translateY(-2px); }
+    .stat-card .number {
+      font-size: 2.4rem;
+      font-weight: bold;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-card .label {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.8rem;
+      color: #b8c5e8;
+      margin-top: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── ROBOTICS / OUTREACH ── */
+    .highlight-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem 1.6rem;
+      margin-bottom: 1rem;
+    }
+    .highlight-box h3 {
+      color: var(--rose);
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+    .highlight-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.96rem;
+    }
+    .highlight-box ul li { margin-bottom: 0.3rem; }
+
+    /* ── EDUCATION ── */
+    .edu-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      margin-bottom: 1.1rem;
+    }
+    .edu-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .edu-text .degree { font-weight: bold; }
+    .edu-text .school { color: var(--gray); font-size: 0.9rem; }
+
+    /* ── QUOTE ── */
+    blockquote {
+      background: var(--white);
+      border-left: 5px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 1.2rem 1.6rem;
+      font-style: italic;
+      color: #444;
+      margin: 1.5rem 0;
+    }
+    blockquote cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: #8a9bc8;
+      text-align: center;
+      padding: 2rem;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#expertise">Expertise</a>
+  <a href="#highlights">Highlights</a>
+  <a href="#robotics">Outreach</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header>
+  <div class="avatar">&#127877;</div>
+  <h1>David Mutchler</h1>
+  <p class="subtitle">Professor of Computer Science &amp; Software Engineering</p>
+  <p class="institution">Rose-Hulman Institute of Technology &nbsp;·&nbsp; Terre Haute, Indiana</p>
+  <div class="badges">
+    <a class="badge" href="https://us.fulbrightonline.org/" target="_blank" rel="noopener">Fulbright Scholar</a>
+    <a class="badge" href="https://www.rose-hulman.edu/news/2018/David-Mutchler-Mira-Award-Nominee-as-Tech-Educator-of-the-Year.html" target="_blank" rel="noopener">MIRA Award Nominee 2018</a>
+    <a class="badge" href="https://www.rose-hulman.edu/academics/faculty/mutchler-david-mutchler.html" target="_blank" rel="noopener">Flipped Classroom Pioneer</a>
+    <a class="badge" href="https://www.rose-hulman.edu/academics/degrees-and-programs/cross-cutting-programs/robotics/index.html" target="_blank" rel="noopener">Robotics Mentor</a>
+    <a class="badge" href="https://www.linkedin.com/in/david-mutchler-0049288/" target="_blank" rel="noopener">35+ Years Teaching</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About</h2>
+    <p>
+      Dr. David Mutchler has dedicated his career to inspiring students at every level — from second-graders building their first robots to senior engineers designing autonomous systems. With over 35 years of teaching and research experience, he is one of Rose-Hulman's most beloved and innovative educators, known for his warmth, curiosity, and hands-on approach to learning.
+    </p>
+
+    <blockquote>
+      "He genuinely enjoys answering questions at any hour of the day. Very chill, very kind — basically the Santa Claus of computer science."
+      <cite>— <a href="https://www.ratemyprofessors.com/professor/144999" target="_blank" rel="noopener">Student review, Rate My Professors</a></cite>
+    </blockquote>
+
+    <div class="about-grid" style="margin-top:1.2rem;">
+      <div class="about-card">
+        <h3>Institution</h3>
+        <p>Professor of Computer Science &amp; Software Engineering<br>Rose-Hulman Institute of Technology</p>
+      </div>
+      <div class="about-card">
+        <h3>International Service</h3>
+        <p>Fulbright Scholar, University of Mauritius<br>2000–2001 academic year</p>
+      </div>
+      <div class="about-card">
+        <h3>Teaching Philosophy</h3>
+        <p>Early adopter of the <strong>flipped classroom</strong> model and online course development — class time for hands-on learning, not lectures.</p>
+      </div>
+      <div class="about-card">
+        <h3>NSF Recognition</h3>
+        <p>Member of the innovative Integrated First-Year Curriculum in Science, Engineering and Mathematics, funded by the National Science Foundation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH STATS -->
+  <section>
+    <h2>Research at a Glance</h2>
+    <div class="stats-row">
+      <a class="stat-card" href="https://scholar.rose-hulman.edu/computersci_fac/" target="_blank" rel="noopener">
+        <div class="number">43</div>
+        <div class="label">Publications</div>
+      </a>
+      <a class="stat-card" href="https://www.researchgate.net/profile/David-Mutchler" target="_blank" rel="noopener">
+        <div class="number">690</div>
+        <div class="label">Researchers Who Cited His Work</div>
+      </a>
+      <a class="stat-card" href="https://www.linkedin.com/in/david-mutchler-0049288/" target="_blank" rel="noopener">
+        <div class="number">35+</div>
+        <div class="label">Years Teaching</div>
+      </a>
+      <a class="stat-card" href="https://www.rose-hulman.edu/news/2018/David-Mutchler-Mira-Award-Nominee-as-Tech-Educator-of-the-Year.html" target="_blank" rel="noopener">
+        <div class="number">50+</div>
+        <div class="label">Awards Won by Mentored Teams</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section id="expertise">
+    <h2>Areas of Expertise</h2>
+    <div class="expertise-grid">
+      <a class="expertise-item" href="https://www.researchgate.net/profile/David-Mutchler" target="_blank" rel="noopener">
+        <div class="expertise-icon">&#129504;</div>
+        <h3>Artificial Intelligence</h3>
+      </a>
+      <a class="expertise-item" href="https://www.researchgate.net/profile/David-Mutchler" target="_blank" rel="noopener">
+        <div class="expertise-icon">&#128202;</div>
+        <h3>Replicated Databases</h3>
+      </a>
+      <a class="expertise-item" href="https://www.researchgate.net/profile/David-Mutchler" target="_blank" rel="noopener">
+        <div class="expertise-icon">&#128274;</div>
+        <h3>Cryptography</h3>
+      </a>
+      <a class="expertise-item" href="https://www.researchgate.net/profile/David-Mutchler" target="_blank" rel="noopener">
+        <div class="expertise-icon">&#128200;</div>
+        <h3>Graph Algorithms</h3>
+      </a>
+      <a class="expertise-item" href="https://www.rose-hulman.edu/academics/degrees-and-programs/cross-cutting-programs/robotics/index.html" target="_blank" rel="noopener">
+        <div class="expertise-icon">&#129302;</div>
+        <h3>Robotics Education</h3>
+      </a>
+      <a class="expertise-item" href="https://www.rose-hulman.edu/academics/faculty/mutchler-david-mutchler.html" target="_blank" rel="noopener">
+        <div class="expertise-icon">&#128104;&#8205;&#128187;</div>
+        <h3>Intro to Software Dev</h3>
+      </a>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section id="highlights">
+    <h2>Career Highlights</h2>
+    <ul class="timeline">
+      <li>
+        <div class="year">1986</div>
+        <div class="event">Received Ph.D. from Duke University</div>
+        <div class="detail">Beginning a decades-long career in CS education and research.</div>
+      </li>
+      <li>
+        <div class="year">1999</div>
+        <div class="event">Founded FIRST LEGO League competition group</div>
+        <div class="detail">Brought competitive robotics to students ages 9–14 in Indiana.</div>
+      </li>
+      <li>
+        <div class="year">2000–2001</div>
+        <div class="event">Fulbright Scholar at University of Mauritius</div>
+        <div class="detail">Served as a U.S. ambassador-scholar, teaching in the CS &amp; Engineering Department.</div>
+      </li>
+      <li>
+        <div class="year">Early 2000s</div>
+        <div class="event">Introduced Botball autonomous robotics to middle and high school students</div>
+        <div class="detail">Including an all-girls team that earned national recognition for six years.</div>
+      </li>
+      <li>
+        <div class="year">2010s</div>
+        <div class="event">Pioneered flipped classroom methodology at Rose-Hulman</div>
+        <div class="detail">One of the first professors on campus to restructure courses around active learning.</div>
+      </li>
+      <li>
+        <div class="year">2017</div>
+        <div class="event">Organized "Connecting with Code" summer camps</div>
+        <div class="detail">Hands-on coding education for students in grades 2–6, with plans to expand into Camp Navigate.</div>
+      </li>
+      <li>
+        <div class="year">2018</div>
+        <div class="event">Nominated: TechPoint Mira Award — Tech Educator of the Year</div>
+        <div class="detail">Recognized for inspiring thousands of Indiana students through robotics and programming.</div>
+      </li>
+      <li>
+        <div class="year">Ongoing</div>
+        <div class="event">Co-advises campus robotics team; directed senior robotics design projects</div>
+        <div class="detail">Coached teams in ground, aerial, underwater, and combat competitions.</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ROBOTICS / OUTREACH -->
+  <section id="robotics">
+    <h2>Robotics &amp; Community Outreach</h2>
+
+    <div class="highlight-box">
+      <h3>Youth Robotics Champion</h3>
+      <ul>
+        <li>Mentored teams of elementary, middle, and high school students to win <strong>50+ state, regional, national, and international awards</strong>.</li>
+        <li>Founded <a href="https://www.firstlegoleague.org/" target="_blank" rel="noopener">FIRST LEGO League</a> group in 1999 (ages 9–14).</li>
+        <li>Introduced and ran <a href="https://www.kipr.org/botball" target="_blank" rel="noopener">Botball</a> autonomous robotics competitions for secondary students.</li>
+        <li>Organized and coached an all-girls <a href="https://www.kipr.org/botball" target="_blank" rel="noopener">Botball</a> team for six years.</li>
+        <li>Co-organized the <a href="https://www.rose-hulman.edu/academics/educational-outreach/autonomous-vehicle-challenge/index.html" target="_blank" rel="noopener">Rose-Hulman Autonomous Vehicle Challenge</a> for high-school students.</li>
+      </ul>
+    </div>
+
+    <div class="highlight-box">
+      <h3>Going Above and Beyond</h3>
+      <ul>
+        <li>Personally purchased 15 quadcopters — <em>out of pocket, without reimbursement</em> — to launch <a href="https://www.rose-hulman.edu/news/2018/David-Mutchler-Mira-Award-Nominee-as-Tech-Educator-of-the-Year.html" target="_blank" rel="noopener">aerial robotics initiatives</a> for students.</li>
+        <li>Coached Rose-Hulman teams in ground, aerial, underwater, and combat robotics — see the <a href="https://www.rose-hulman.edu/academics/degrees-and-programs/cross-cutting-programs/robotics/teams-and-minor.html" target="_blank" rel="noopener">Rose-Hulman Robotics Teams</a> page.</li>
+        <li>Used robots in teaching <a href="https://www.rose-hulman.edu/class/cs/archive/csse120-old/csse120-old-terms/201030robotics/syllabus.html" target="_blank" rel="noopener">CSSE 120 – Introduction to Software Development</a> for 11+ consecutive years.</li>
+      </ul>
+    </div>
+
+    <div class="highlight-box">
+      <h3>Coding Education for All Ages</h3>
+      <ul>
+        <li>Organized "Connecting with Code" summer camps targeting grades 2–6 (2017).</li>
+        <li>Helped establish Camp Navigate for career preparation in STEAM fields.</li>
+        <li>Active advocate for introducing children to computer coding throughout Indiana.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2>Education</h2>
+
+    <div class="edu-item">
+      <div class="edu-icon">&#127891;</div>
+      <div class="edu-text">
+        <div class="degree">Ph.D. in Computer Science</div>
+        <div class="school"><a href="https://cs.duke.edu/" target="_blank" rel="noopener">Duke University</a> &nbsp;·&nbsp; 1986</div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-icon">&#127891;</div>
+      <div class="edu-text">
+        <div class="degree">Master of Science in Computer Science</div>
+        <div class="school"><a href="https://engineering.virginia.edu/departments/computer-science" target="_blank" rel="noopener">University of Virginia</a> &nbsp;·&nbsp; 1980</div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-icon">&#127891;</div>
+      <div class="edu-text">
+        <div class="degree">Bachelor of Science in Computer Science</div>
+        <div class="school"><a href="https://engineering.virginia.edu/departments/computer-science" target="_blank" rel="noopener">University of Virginia</a> &nbsp;·&nbsp; 1976</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="highlight-box">
+      <h3>Rose-Hulman Institute of Technology</h3>
+      <ul style="list-style:none; padding:0;">
+        <li>&#127970; Department of Computer Science &amp; Software Engineering</li>
+        <li>&#128205; 5500 Wabash Avenue, Terre Haute, Indiana 47803</li>
+        <li>&#127758; <a href="https://www.rose-hulman.edu/academics/faculty/mutchler-david-mutchler.html" target="_blank" rel="noopener">Faculty Profile at Rose-Hulman</a></li>
+        <li>&#128196; <a href="https://www.researchgate.net/profile/David-Mutchler" target="_blank" rel="noopener">ResearchGate Profile</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>David Mutchler &nbsp;·&nbsp; Professor of Computer Science &amp; Software Engineering</p>
+  <p style="margin-top:0.4rem;">
+    <a href="https://www.rose-hulman.edu/academics/faculty/mutchler-david-mutchler.html" target="_blank" rel="noopener">Rose-Hulman Faculty Page</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.researchgate.net/profile/David-Mutchler" target="_blank" rel="noopener">ResearchGate</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/david-mutchler-0049288/" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+</footer>
+
+</body>
+</html>
